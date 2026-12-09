@@ -1,0 +1,19 @@
+# secrets and local config
+.env*
+CLAUDE.local.md
+.claude/settings.local.json
+
+# data that must never be committed (scraped postings, dumps)
+fixtures/
+data/
+*.dump
+*.sql.gz
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+.DS_Store

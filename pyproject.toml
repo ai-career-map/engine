@@ -1,0 +1,20 @@
+[project]
+name = "ai-career-map-engine"
+version = "0.0.0"
+description = "Workspace root for the ai-career-map engine. Holds tooling only; code lives in the workspace members."
+requires-python = ">=3.12"
+
+[dependency-groups]
+dev = ["ruff", "pytest"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["packages/*", "services/*"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
