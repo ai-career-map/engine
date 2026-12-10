@@ -62,7 +62,7 @@ def load_registry(path: Path | str | None = None) -> list[Company]:
         source, slug, name = entry["source"], entry["slug"], entry["name"]
         if source not in SOURCES:
             raise RegistryError(f"{where}: source {source!r} is not one of {', '.join(SOURCES)}")
-        if not SLUG_PATTERN.match(slug):
+        if not SLUG_PATTERN.fullmatch(slug):
             raise RegistryError(f"{where}: slug {slug!r} does not match {SLUG_PATTERN.pattern}")
         if not name.strip():
             raise RegistryError(f"{where}: name is empty")

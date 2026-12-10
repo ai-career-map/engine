@@ -64,6 +64,7 @@ def test_registry_error_is_a_value_error():
         ("unknown source", VALID.replace('"greenhouse"', '"workday"')),
         ("bad slug", VALID.replace('"acme"', '"-acme"')),
         ("slug with a slash", VALID.replace('"acme"', '"acme/x"')),
+        ("slug with a trailing newline", VALID.replace('"acme"', '"acme\\n"')),
         ("empty name", VALID.replace('"Acme"', '""')),
         ("blank name", VALID.replace('"Acme"', '"   "')),
         ("duplicate source and slug", VALID + VALID.replace('"Acme"', '"Acme 2"')),
