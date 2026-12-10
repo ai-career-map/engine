@@ -56,6 +56,17 @@ just check    # everything CI runs
 just          # list all recipes
 ```
 
+The engine and the tests read the Postgres connection string from `DATABASE_URL`. For the
+local database started by `just db-up` (Docker, see `infra/compose.yaml`):
+
+```sh
+just db-up
+export DATABASE_URL=postgresql://engine@127.0.0.1:5432/engine
+uv run ingest migrate        # create or update the schema
+uv run ingest registry list  # the company feeds that are polled
+just test
+```
+
 ## Data
 
 No scraped posting text is stored in this repository. Postings belong to their employers;

@@ -20,8 +20,21 @@ format-check:
 format:
     uv run ruff format .
 
+# Start the local Postgres and wait until it is healthy
+db-up:
+    docker compose -f infra/compose.yaml up -d --wait
+
+# Stop the local Postgres (the data volume is kept)
+db-down:
+    docker compose -f infra/compose.yaml down
+
+# Run the tests (needs DATABASE_URL, see the README)
+test:
+    uv run pytest
+
 # Everything CI runs
 check:
     uv sync --locked
     just lint
     just format-check
+    just test

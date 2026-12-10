@@ -1,0 +1,10 @@
+[project]
+name = "engine-core"
+version = "0.0.0"
+description = "Database access and migrations for the ai-career-map engine."
+requires-python = ">=3.12"
+dependencies = ["psycopg[binary]>=3.3.10"]
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14"]
+build-backend = "uv_build"

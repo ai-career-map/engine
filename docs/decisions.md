@@ -4,6 +4,20 @@ A short log of decisions about how this repo is built, newest first. An entry is
 decision is hard to reverse, surprising without context, or a real trade-off between options.
 Old entries are not edited; a reversed decision gets a new entry that says so.
 
+## 2026-12-10: psycopg 3 with plain SQL migrations on Postgres 18, configured by `DATABASE_URL`
+
+Database access uses `psycopg` 3 directly, and the schema is built from plain SQL files in
+`packages/core/src/engine_core/migrations/`, applied in filename order by a small runner that
+records each version in `schema_migrations`. Chosen over SQLAlchemy and Alembic: they are
+extra layers to learn and maintain for a few tables. The server is Postgres 18, the newest
+major whose current minor was out and supported at the time (postgresql.org/support/versioning
+listed 18.7, with final release 2030-11-14); 19 was released on 2026-11-19 and is not used yet.
+Code and tests read the connection string from the `DATABASE_URL` environment variable, so no
+connection details live in the repo. The closing rule for postings (close after two missed
+fetches) keeps its state in `consecutive_misses` and `first_missed_at` on `postings`, rather
+than in a separate fetch-history table, which would add tables for the same two-miss rule.
+See [#3](https://github.com/ai-career-map/engine/issues/3).
+
 ## 2026-12-09: Agents run as batch jobs, with one Postgres for all state
 
 Agents are command-line jobs, and human approvals are commands too; they are scheduled later

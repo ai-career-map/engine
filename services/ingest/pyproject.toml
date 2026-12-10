@@ -1,0 +1,16 @@
+[project]
+name = "engine-ingest"
+version = "0.0.0"
+description = "Company registry and ATS feed polling for the ai-career-map engine."
+requires-python = ">=3.12"
+dependencies = ["engine-core", "httpx>=0.29.0"]
+
+[project.scripts]
+ingest = "engine_ingest.cli:main"
+
+[tool.uv.sources]
+engine-core = { workspace = true }
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14"]
+build-backend = "uv_build"
