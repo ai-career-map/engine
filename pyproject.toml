@@ -3,6 +3,7 @@ name = "ai-career-map-engine"
 version = "0.0.0"
 description = "Workspace root for the ai-career-map engine. Holds tooling only; code lives in the workspace members."
 requires-python = ">=3.12"
+dependencies = ["engine-core", "engine-ingest"]
 
 [dependency-groups]
 dev = ["ruff", "pytest"]
@@ -12,6 +13,13 @@ package = false
 
 [tool.uv.workspace]
 members = ["packages/*", "services/*"]
+
+[tool.uv.sources]
+engine-core = { workspace = true }
+engine-ingest = { workspace = true }
+
+[tool.pytest.ini_options]
+testpaths = ["packages", "services"]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,21 @@
+# Local Postgres for development and tests. Trust auth is for local use only: the port is
+# bound to loopback, so there is no password in the repo.
+services:
+  postgres:
+    image: postgres:18
+    environment:
+      POSTGRES_DB: engine
+      POSTGRES_USER: engine
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U engine -d engine"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  pgdata:

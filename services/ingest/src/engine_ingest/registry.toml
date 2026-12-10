@@ -1,0 +1,87 @@
+# The company feeds to poll. One [[company]] table per feed.
+# source: greenhouse, ashby or lever. slug: the board slug in the feed URL. name: display name.
+
+[[company]]
+source = "greenhouse"
+slug = "anthropic"
+name = "Anthropic"
+
+[[company]]
+source = "greenhouse"
+slug = "databricks"
+name = "Databricks"
+
+[[company]]
+source = "greenhouse"
+slug = "scaleai"
+name = "Scale AI"
+
+[[company]]
+source = "greenhouse"
+slug = "gitlab"
+name = "GitLab"
+
+[[company]]
+source = "greenhouse"
+slug = "vercel"
+name = "Vercel"
+
+[[company]]
+source = "greenhouse"
+slug = "monzo"
+name = "Monzo"
+
+[[company]]
+source = "greenhouse"
+slug = "stripe"
+name = "Stripe"
+
+[[company]]
+source = "greenhouse"
+slug = "datadog"
+name = "Datadog"
+
+[[company]]
+source = "ashby"
+slug = "openai"
+name = "OpenAI"
+
+[[company]]
+source = "ashby"
+slug = "cohere"
+name = "Cohere"
+
+[[company]]
+source = "ashby"
+slug = "langchain"
+name = "LangChain"
+
+[[company]]
+source = "ashby"
+slug = "supabase"
+name = "Supabase"
+
+[[company]]
+source = "ashby"
+slug = "n8n"
+name = "n8n"
+
+[[company]]
+source = "ashby"
+slug = "elevenlabs"
+name = "ElevenLabs"
+
+[[company]]
+source = "ashby"
+slug = "ramp"
+name = "Ramp"
+
+[[company]]
+source = "ashby"
+slug = "notion"
+name = "Notion"
+
+[[company]]
+source = "lever"
+slug = "palantir"
+name = "Palantir"
